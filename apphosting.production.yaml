@@ -1,0 +1,57 @@
+# Firebase App Hosting — production environment overrides.
+# Assign this file: Backend → Settings → Environment name → "production"
+#
+# Secrets (RATE_LIMIT_SALT, OPENAI_API_KEY, Firebase Admin keys):
+#   firebase apphosting:secrets:set SECRET_NAME
+#   then reference with secret: SECRET_NAME below or set in Console.
+#
+# Staged App Check rollout:
+#   Step 1: APP_CHECK_MONITOR_ONLY=true, ENFORCE_APP_CHECK=false (24–48h)
+#   Step 2: flip to values below
+
+env:
+  - variable: ENFORCE_APP_CHECK
+    value: "true"
+    availability:
+      - RUNTIME
+  - variable: APP_CHECK_MONITOR_ONLY
+    value: "false"
+    availability:
+      - RUNTIME
+
+  - variable: REQUIRE_EMAIL_VERIFIED
+    value: "true"
+    availability:
+      - RUNTIME
+
+  - variable: GENERATE_IP_RATE_LIMIT_ENABLED
+    value: "true"
+    availability:
+      - RUNTIME
+  - variable: GENERATE_IP_MAX_PER_HOUR
+    value: "15"
+    availability:
+      - RUNTIME
+  - variable: SIGNUP_MAX_PER_IP_PER_DAY
+    value: "3"
+    availability:
+      - RUNTIME
+
+  # Uncomment after creating the secret:
+  # firebase apphosting:secrets:set rateLimitSalt
+  # - variable: RATE_LIMIT_SALT
+  #   secret: rateLimitSalt
+  #   availability:
+  #     - RUNTIME
+
+  # Set in Console or uncomment (BUILD + RUNTIME for Next.js):
+  # - variable: NEXT_PUBLIC_RECAPTCHA_SITE_KEY
+  #   value: YOUR_RECAPTCHA_V3_SITE_KEY
+  #   availability:
+  #     - BUILD
+  #     - RUNTIME
+
+  - variable: OPENAI_IMAGE_GENERATION_ENABLED
+    value: "true"
+    availability:
+      - RUNTIME

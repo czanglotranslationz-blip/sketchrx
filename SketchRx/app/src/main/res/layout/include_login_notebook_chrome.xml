@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Login card notebook chrome: ruled lines + coral margin (web /login + main content surface) -->
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <com.rehabsketch.app.ui.shell.NotebookRuleLinesView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <View
+        android:layout_width="1dp"
+        android:layout_height="match_parent"
+        android:layout_marginStart="@dimen/login_margin_line_inset"
+        android:background="@color/margin_rule"
+        android:importantForAccessibility="no" />
+</merge>

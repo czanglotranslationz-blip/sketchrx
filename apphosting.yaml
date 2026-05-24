@@ -1,0 +1,48 @@
+# Firebase App Hosting — shared defaults (all environments).
+# Environment-specific overrides: apphosting.production.yaml
+# Local emulator overrides: apphosting.emulator.yaml
+# Console env vars take precedence over this file.
+#
+# See docs/SECURITY_ABUSE_DEFERRAL.md and docs/FIREBASE_APP_CHECK_SETUP.md
+
+env:
+  # App Check (permissive defaults — production overrides in apphosting.production.yaml)
+  - variable: ENFORCE_APP_CHECK
+    value: "false"
+    availability:
+      - RUNTIME
+  - variable: APP_CHECK_MONITOR_ONLY
+    value: "false"
+    availability:
+      - RUNTIME
+
+  # Email verification for AI generation (email/password users)
+  - variable: REQUIRE_EMAIL_VERIFIED
+    value: "false"
+    availability:
+      - RUNTIME
+
+  # IP rate limits (off by default; enable in production)
+  - variable: GENERATE_IP_RATE_LIMIT_ENABLED
+    value: "false"
+    availability:
+      - RUNTIME
+  - variable: GENERATE_IP_MAX_PER_HOUR
+    value: "40"
+    availability:
+      - RUNTIME
+  - variable: SIGNUP_MAX_PER_IP_PER_DAY
+    value: "5"
+    availability:
+      - RUNTIME
+
+  # Set a unique secret in production (Console or Secret Manager — never commit)
+  # - variable: RATE_LIMIT_SALT
+  #   secret: rateLimitSalt
+
+  # reCAPTCHA v3 site key — required for web App Check tokens at build time
+  # - variable: NEXT_PUBLIC_RECAPTCHA_SITE_KEY
+  #   value: your-recaptcha-site-key
+  #   availability:
+  #     - BUILD
+  #     - RUNTIME

@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/transparent"
+    android:orientation="vertical">
+
+    <include
+        android:id="@+id/greetingInclude"
+        layout="@layout/include_home_greeting" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="@dimen/home_padding_horizontal"
+        android:paddingBottom="8dp">
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/searchBarLayout"
+            style="@style/Widget.MoveSketch.SearchBar.Primary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/search_exercises_placeholder">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/searchBarInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:cursorVisible="false"
+                android:focusable="false"
+                android:focusableInTouchMode="false"
+                android:inputType="none"
+                android:longClickable="false" />
+        </com.google.android.material.textfield.TextInputLayout>
+    </FrameLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/dashboardScroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:fillViewport="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="12dp">
+
+            <include
+                android:id="@+id/continueDraftInclude"
+                layout="@layout/include_continue_draft_card" />
+
+            <include layout="@layout/include_dashboard_section_divider" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/section_margin_top"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="@dimen/home_padding_horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/recent_exercises"
+                    android:textAppearance="@style/TextAppearance.MoveSketch.SectionHeader" />
+
+                <TextView
+                    android:id="@+id/seeAllExercises"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:padding="4dp"
+                    android:text="@string/see_all"
+                    android:textAppearance="?attr/textAppearanceLabelMedium"
+                    android:textColor="@color/accent" />
+            </LinearLayout>
+
+            <include
+                android:id="@+id/exerciseSkeletonRail"
+                layout="@layout/include_carousel_skeleton_rail"
+                android:visibility="gone" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recentExerciseList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:clipToPadding="false"
+                android:minHeight="96dp"
+                android:nestedScrollingEnabled="false"
+                android:paddingHorizontal="@dimen/home_padding_horizontal"
+                tools:itemCount="4"
+                tools:listitem="@layout/item_exercise_carousel" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/emptyExercisesCard"
+                style="@style/Widget.MoveSketch.CardView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/home_padding_horizontal"
+                android:layout_marginTop="8dp"
+                android:visibility="gone"
+                app:cardElevation="2dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/card_padding_h"
+                    android:text="@string/dashboard_empty_exercises_hint"
+                    android:textAppearance="?attr/textAppearanceBodySmall"
+                    android:textColor="@color/ink_muted" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/section_margin_top"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="@dimen/home_padding_horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/recent_programs"
+                    android:textAppearance="@style/TextAppearance.MoveSketch.SectionHeader" />
+
+                <TextView
+                    android:id="@+id/seeAllPrograms"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:padding="4dp"
+                    android:text="@string/see_all"
+                    android:textAppearance="?attr/textAppearanceLabelMedium"
+                    android:textColor="@color/accent" />
+            </LinearLayout>
+
+            <include
+                android:id="@+id/programSkeletonRail"
+                layout="@layout/include_program_skeleton_rail"
+                android:visibility="gone" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recentProgramList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:clipToPadding="false"
+                android:minHeight="112dp"
+                android:nestedScrollingEnabled="false"
+                android:paddingHorizontal="@dimen/home_padding_horizontal"
+                tools:itemCount="3"
+                tools:listitem="@layout/item_program_carousel" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/emptyProgramsCard"
+                style="@style/Widget.MoveSketch.CardView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/home_padding_horizontal"
+                android:layout_marginTop="8dp"
+                android:visibility="gone"
+                app:cardElevation="2dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/card_padding_h"
+                    android:text="@string/dashboard_empty_programs_hint"
+                    android:textAppearance="?attr/textAppearanceBodySmall"
+                    android:textColor="@color/ink_muted" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                android:id="@+id/errorText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="@dimen/home_padding_horizontal"
+                android:paddingTop="10dp"
+                android:textColor="?attr/colorError"
+                android:visibility="gone" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</LinearLayout>

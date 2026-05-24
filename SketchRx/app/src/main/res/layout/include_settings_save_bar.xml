@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/settingsSaveBar"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:visibility="gone"
+    android:background="@drawable/bg_settings_save_bar"
+    android:elevation="6dp"
+    android:gravity="center_vertical"
+    android:minHeight="@dimen/settings_save_bar_height"
+    android:orientation="horizontal"
+    android:paddingHorizontal="@dimen/screen_padding_horizontal"
+    android:paddingVertical="8dp">
+
+    <TextView
+        android:id="@+id/saveStatusText"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="@string/settings_save_status_saved"
+        android:textAppearance="@style/TextAppearance.MoveSketch.BodySmall"
+        android:textColor="@color/ink_muted" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/saveSettingsButton"
+        style="@style/Widget.MoveSketch.HeroCta"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:minHeight="40dp"
+        android:text="@string/save"
+        app:iconPadding="0dp" />
+</LinearLayout>

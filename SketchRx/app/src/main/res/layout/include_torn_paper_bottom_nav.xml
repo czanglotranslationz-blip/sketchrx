@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/torn_nav_container"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_gravity="bottom"
+    android:background="@android:color/transparent"
+    android:clipChildren="false"
+    android:clipToPadding="false">
+
+    <ImageView
+        android:id="@+id/torn_paper_bg"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/torn_nav_paper_display_height"
+        android:layout_gravity="bottom"
+        android:background="@android:color/transparent"
+        android:contentDescription="@null"
+        android:importantForAccessibility="no"
+        android:scaleType="matrix"
+        android:src="@drawable/torn_paper_bottom" />
+
+    <FrameLayout
+        android:id="@+id/fab_nav_anchor"
+        android:layout_width="@dimen/fab_nav_dock_size"
+        android:layout_height="@dimen/fab_nav_dock_size"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="@dimen/torn_nav_fab_margin_end"
+        android:layout_marginBottom="@dimen/nav_label_bottom_padding"
+        android:clipChildren="false"
+        android:clipToPadding="false">
+
+        <View
+            android:id="@+id/fab_nav_dock"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_fab_nav_dock"
+            android:elevation="@dimen/fab_nav_dock_elevation"
+            android:importantForAccessibility="no" />
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/fab_create"
+            style="@style/Widget.MoveSketch.FloatingActionButton.Create"
+            android:layout_width="@dimen/fab_size"
+            android:layout_height="@dimen/fab_size"
+            android:layout_gravity="center"
+            android:contentDescription="@string/fab_create"
+            android:elevation="@dimen/fab_shell_elevation"
+            android:translationZ="@dimen/fab_shell_elevation"
+            app:srcCompat="@drawable/ic_add_fab" />
+    </FrameLayout>
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottom_navigation"
+        style="@style/Widget.MoveSketch.BottomNavigation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="@android:color/transparent"
+        android:paddingStart="4dp"
+        android:paddingTop="0dp"
+        android:paddingEnd="@dimen/nav_fab_clearance_end"
+        android:paddingBottom="@dimen/nav_label_bottom_padding"
+        app:itemIconSize="24dp"
+        app:labelVisibilityMode="labeled"
+        app:menu="@menu/menu_bottom_nav" />
+</FrameLayout>

@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_notebook_sketch"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/screen_padding_horizontal"
+        android:paddingTop="48dp"
+        android:paddingBottom="48dp">
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/loginCard"
+            style="@style/Widget.MoveSketch.LoginCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            app:cardPreventCornerOverlap="false">
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_login_card"
+                android:clipToPadding="false">
+
+                <include layout="@layout/include_login_notebook_chrome" />
+
+                <LinearLayout
+                    android:id="@+id/loginPanel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@android:color/transparent"
+                    android:orientation="vertical"
+                    android:paddingStart="@dimen/login_card_padding_horizontal"
+                    android:paddingTop="@dimen/login_card_padding_top"
+                    android:paddingEnd="@dimen/login_card_padding_horizontal"
+                    android:paddingBottom="@dimen/login_card_padding_bottom">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="0dp"
+                            android:layout_height="@dimen/login_illustration_height"
+                            android:layout_weight="1"
+                            android:adjustViewBounds="true"
+                            android:contentDescription="@null"
+                            android:importantForAccessibility="no"
+                            android:scaleType="fitEnd"
+                            android:src="@drawable/login_illustration_press" />
+
+                        <ImageView
+                            android:id="@+id/loginLogo"
+                            android:layout_width="wrap_content"
+                            android:layout_height="@dimen/login_logo_height"
+                            android:layout_marginHorizontal="8dp"
+                            android:adjustViewBounds="true"
+                            android:contentDescription="@string/brand_sketch_rx"
+                            android:scaleType="fitCenter"
+                            android:src="@drawable/sketch_rx_logo" />
+
+                        <ImageView
+                            android:layout_width="0dp"
+                            android:layout_height="@dimen/login_illustration_height"
+                            android:layout_weight="1"
+                            android:adjustViewBounds="true"
+                            android:contentDescription="@null"
+                            android:importantForAccessibility="no"
+                            android:scaleType="fitStart"
+                            android:src="@drawable/login_illustration_squat" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:layout_width="220dp"
+                        android:layout_height="8dp"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_marginTop="8dp"
+                        android:contentDescription="@null"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_login_squiggle" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:gravity="center"
+                        android:text="@string/login_tagline"
+                        android:textAppearance="@style/TextAppearance.MoveSketch.BodyMedium"
+                        android:textColor="@color/ink_muted" />
+
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="6dp"
+                        android:layout_marginTop="24dp"
+                        android:layout_marginBottom="24dp"
+                        android:contentDescription="@null"
+                        android:importantForAccessibility="no"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/ic_login_divider_wave" />
+
+                    <TextView
+                        android:id="@+id/errorText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        android:background="@drawable/bg_login_error"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="10dp"
+                        android:textAppearance="@style/TextAppearance.MoveSketch.BodyMedium"
+                        android:textColor="#B91C1C"
+                        android:visibility="gone" />
+
+                    <LinearLayout
+                        android:id="@+id/authModeContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_auth_segment_container"
+                        android:orientation="horizontal"
+                        android:padding="1dp">
+
+                        <TextView
+                            android:id="@+id/signInTab"
+                            style="@style/Widget.MoveSketch.AuthSegment"
+                            android:background="@drawable/bg_auth_segment_selected"
+                            android:text="@string/sign_in"
+                            android:textColor="@color/on_primary" />
+
+                        <TextView
+                            android:id="@+id/signUpTab"
+                            style="@style/Widget.MoveSketch.AuthSegment"
+                            android:background="@drawable/bg_auth_segment_unselected"
+                            android:text="@string/sign_up"
+                            android:textColor="@color/ink_muted" />
+                    </LinearLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/Widget.MoveSketch.LoginTextInput"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:hint="@string/email_hint">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/emailInput"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:autofillHints="emailAddress"
+                            android:inputType="textEmailAddress" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/Widget.MoveSketch.LoginTextInput"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:hint="@string/password_hint"
+                        app:endIconMode="password_toggle">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/passwordInput"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:autofillHints="password"
+                            android:inputType="textPassword" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/emailSubmitButton"
+                        style="@style/Widget.MoveSketch.HeroCta"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:text="@string/sign_in" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="24dp"
+                        android:layout_marginBottom="12dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="1dp"
+                            android:layout_weight="1"
+                            android:background="@color/border" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="12dp"
+                            android:text="@string/or_divider"
+                            android:textAppearance="@style/TextAppearance.MoveSketch.BodySmall"
+                            android:textColor="@color/ink_muted" />
+
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="1dp"
+                            android:layout_weight="1"
+                            android:background="@color/border" />
+                    </LinearLayout>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/googleButton"
+                        style="@style/Widget.MoveSketch.OAuthButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/continue_with_google"
+                        app:icon="@drawable/ic_google_18"
+                        app:iconGravity="textStart"
+                        app:iconPadding="12dp" />
+                </LinearLayout>
+            </FrameLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Kept for auth listener edge cases; never shown (redirect on sign-in). -->
+        <LinearLayout
+            android:id="@+id/signedInPanel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/statusText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:lineSpacingExtra="4dp"
+                android:textAppearance="@style/TextAppearance.MoveSketch.BodyLarge" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/signOutButton"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/sign_out" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

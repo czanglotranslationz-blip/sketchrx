@@ -1,0 +1,135 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function programItemCount(data) {
+      return data.keys().hasAll(['items']) && data.items is list
+        ? data.items.size()
+        : 0;
+    }
+
+    function isClinicOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    // tier, billing, tierOverrides — Admin SDK / Stripe webhooks only.
+    function clinicPrivilegedFieldsAllowedOnCreate() {
+      return !request.resource.data.keys().hasAny(['billing', 'tierOverrides'])
+        && (
+          !request.resource.data.keys().hasAny(['tier'])
+          || request.resource.data.tier == 'free'
+        );
+    }
+
+    function clinicPrivilegedFieldsUnchanged() {
+      return !request.resource.data.diff(resource.data).affectedKeys()
+        .hasAny(['billing', 'tierOverrides', 'tier']);
+    }
+
+    // ── Shared exercise library ─────────────────────────────────────────────
+    // Exercise illustrations and templates shared across all authenticated
+    // users. Contains no patient-identifiable data.
+    // Any authenticated user may read.
+    // Only the creator (createdBy == uid) may write/update/delete.
+
+    match /sharedExercises/{exerciseId} {
+      allow read: if request.auth != null;
+
+      allow create: if request.auth != null
+                    && request.resource.data.createdBy == request.auth.uid;
+
+      allow update, delete: if request.auth != null
+                             && resource.data.createdBy == request.auth.uid;
+    }
+
+    // ── Clinic-scoped data ──────────────────────────────────────────────────
+    // All patient-linked data lives under clinics/{userId}.
+    // Only the owning user may read or write.
+
+    match /clinics/{userId} {
+      allow read: if isClinicOwner(userId);
+
+      allow create: if isClinicOwner(userId)
+                    && clinicPrivilegedFieldsAllowedOnCreate();
+
+      allow update: if isClinicOwner(userId)
+                    && clinicPrivilegedFieldsUnchanged();
+
+      allow delete: if isClinicOwner(userId);
+
+      // Legacy exercise path — created before the sharedExercises migration.
+      // Read-only; new exercises are saved to /sharedExercises instead.
+      match /exercises/{exerciseId} {
+        allow read: if request.auth != null && request.auth.uid == userId;
+        allow write: if request.auth != null && request.auth.uid == userId;
+      }
+
+      match /programs/{programId} {
+        allow read, delete: if request.auth != null && request.auth.uid == userId;
+
+        allow create, update: if request.auth != null
+                              && request.auth.uid == userId
+                              && programItemCount(request.resource.data) <= 24;
+      }
+
+      match /programTemplates/{templateId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+
+      match /exerciseFavorites/{exerciseId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+
+      // Usage and generation logs — server (Admin SDK) writes only.
+      match /usage/{docId} {
+        allow read: if request.auth != null && request.auth.uid == userId;
+        allow write: if false;
+      }
+
+      match /generationAttempts/{attemptId} {
+        allow read: if request.auth != null && request.auth.uid == userId;
+        allow write: if false;
+      }
+
+      match /activity/{activityId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+
+      // Bulk import audit logs — written by Admin SDK only (bypasses rules).
+      // Owners can read their own import history.
+      match /importLogs/{importId} {
+        allow read: if request.auth != null && request.auth.uid == userId;
+        allow write: if false;
+      }
+    }
+
+    // ── Program share tokens ────────────────────────────────────────────────
+    // Clinicians write share token docs; public reads go via server API only.
+
+    match /programShares/{token} {
+      allow create: if request.auth != null
+                    && request.auth.uid == request.resource.data.clinicUserId;
+
+      allow update: if request.auth != null
+                    && request.auth.uid == resource.data.clinicUserId;
+
+      allow read: if false;
+    }
+
+    // ── Global config ───────────────────────────────────────────────────────
+    // /config/tiers stores tier limit overrides set by the admin.
+    // Any authenticated user may read (for tier limit lookups).
+    // Writes are blocked client-side; the /api/admin/update-tiers route
+    // uses the Admin SDK (bypasses rules) after verifying admin email.
+
+    match /config/{document} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
+
+    // Rate limits — Admin SDK only (IP / signup throttling).
+    match /rateLimits/{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

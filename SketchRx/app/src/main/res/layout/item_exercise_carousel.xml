@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/exerciseCarouselRoot"
+    android:layout_width="@dimen/exercise_carousel_card_width"
+    android:layout_height="wrap_content"
+    android:layout_marginEnd="@dimen/carousel_item_spacing"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground"
+    style="@style/Widget.MoveSketch.CardView"
+    app:cardElevation="3dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="10dp"
+        android:paddingVertical="@dimen/card_padding_v">
+
+        <ImageView
+            android:id="@+id/exerciseThumb"
+            android:layout_width="@dimen/exercise_carousel_thumb_size"
+            android:layout_height="@dimen/exercise_carousel_thumb_size"
+            android:layout_gravity="center_vertical"
+            android:background="@drawable/bg_sketch_frame"
+            android:contentDescription="@string/exercise_image"
+            android:padding="3dp"
+            android:scaleType="centerInside"
+            tools:src="@drawable/ic_exercise_placeholder" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:minWidth="0dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/exerciseName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:textAppearance="?attr/textAppearanceLabelLarge"
+                android:textColor="@color/ink"
+                android:textStyle="bold"
+                tools:text="Shoulder ER" />
+
+            <TextView
+                android:id="@+id/exerciseTag"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textAppearance="?attr/textAppearanceLabelSmall"
+                android:textColor="@color/ink_muted"
+                tools:text="Shoulder" />
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  MoveSketch mobile — palette aligned with web (src/app/globals.css).
+
+  Canonical tokens: paper, ink, accent (blue), rule (blue-grey), margin (coral).
+  Legacy names accent_lavender / lavender_strong are aliases for older layouts.
+-->
+<resources>
+    <!-- Web globals.css -->
+    <color name="paper">#FAF8F3</color>
+    <color name="paper_elevated">#FFFDF8</color>
+    <color name="paper_sheet">#FFFDF7</color>
+    <color name="ink">#1A1814</color>
+    <color name="ink_muted">#6B6660</color>
+    <color name="ink_search_hint">#5C5752</color>
+    <color name="accent">#2563EB</color>
+    <color name="accent_hover">#1D4ED8</color>
+    <color name="accent_container">#DBEAFE</color>
+    <color name="border">#211A1814</color>
+    <color name="ring">#592563EB</color>
+
+    <!-- Shell / layers -->
+    <color name="notebook_bg">@color/paper</color>
+    <color name="paper_surface">@color/paper</color>
+    <color name="paper_content">@color/paper_elevated</color>
+    <color name="search_surface">#FFFFFF</color>
+    <color name="search_field_fill">#FFFFFF</color>
+    <color name="skeleton_fill">#F5F1EA</color>
+    <color name="skeleton_block">#E8E2D8</color>
+    <color name="card_surface">@color/paper_elevated</color>
+
+    <!-- Legacy lavender names → web tokens -->
+    <color name="accent_lavender">@color/accent_container</color>
+    <color name="lavender_strong">@color/accent</color>
+    <color name="lavender">@color/accent_container</color>
+
+    <color name="on_accent_container">@color/ink</color>
+    <color name="on_primary">#FFFFFF</color>
+
+    <color name="notebook_grain_scrim">#0A1A1814</color>
+    <color name="spiral_hole">#141A1814</color>
+
+    <!-- Notebook motif — ambient only (~70% softer than v1; content stays dominant) -->
+    <color name="margin_rule">#1AFCA5A5</color>
+    <color name="rule_line">#42E8ECEF</color>
+    <color name="rule_overlay_scrim">#052563EB</color>
+
+    <color name="nav_ripple">#332563EB</color>
+
+    <!-- Cards & chrome -->
+    <color name="card_compact_bg">@color/paper_sheet</color>
+    <color name="card_compact_border">@color/border</color>
+    <color name="card_add_bg">@color/accent_container</color>
+    <color name="card_add_added_bg">#E3E0DB</color>
+
+    <color name="nav_bar_bg">@color/paper_elevated</color>
+    <!-- Active tab pill — accent_container at 60% opacity -->
+    <color name="nav_indicator">#99DBEAFE</color>
+    <color name="fab_create_bg">@color/accent</color>
+
+    <color name="sheet_surface">@color/paper_elevated</color>
+    <color name="sheet_handle">#B8B3AD</color>
+    <color name="sheet_scrim">#66000000</color>
+
+    <color name="primary">@color/accent</color>
+</resources>

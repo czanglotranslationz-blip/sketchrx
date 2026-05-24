@@ -1,0 +1,19 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // Shared exercise images — any authenticated user can read.
+    // Only the uploader can delete (enforced via Firestore rules on the
+    // document; Storage doesn't have createdBy available, so we restrict
+    // writes to authenticated users and rely on Firestore rules for ownership).
+    match /exercises/{exerciseId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null;
+    }
+
+    // Clinic logos and any other per-clinic assets.
+    match /clinics/{userId}/{allPaths=**} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}

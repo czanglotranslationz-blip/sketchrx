@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingTop="12dp"
+    android:paddingBottom="8dp">
+
+    <View
+        android:id="@+id/sheetDragHandle"
+        android:layout_width="44dp"
+        android:layout_height="5dp"
+        android:background="@drawable/bg_sheet_handle"
+        android:contentDescription="@string/sheet_drag_handle"
+        android:importantForAccessibility="no" />
+
+    <TextView
+        android:id="@+id/sheetTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:gravity="center"
+        android:textAppearance="@style/TextAppearance.SketchRx.BottomSheet.Title"
+        android:visibility="gone"
+        tools:text="Filters"
+        tools:visibility="visible" />
+</LinearLayout>

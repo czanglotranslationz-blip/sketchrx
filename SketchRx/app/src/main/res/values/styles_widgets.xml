@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="ShapeAppearance.MoveSketch.Corner.Small" parent="ShapeAppearance.Material3.SmallComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/corner_sm</item>
+    </style>
+    <style name="ShapeAppearance.MoveSketch.Corner.Medium" parent="ShapeAppearance.Material3.MediumComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/corner_md</item>
+    </style>
+    <style name="ShapeAppearance.MoveSketch.Corner.Large" parent="ShapeAppearance.Material3.LargeComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/corner_lg</item>
+    </style>
+
+    <style name="ShapeAppearance.MoveSketch.Corner.Circle" parent="ShapeAppearance.Material3.Corner.Full">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <style name="Widget.MoveSketch.CardView" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardBackgroundColor">@color/card_surface</item>
+        <item name="strokeColor">@color/border</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="cardElevation">4dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.MoveSketch.Corner.Large</item>
+    </style>
+
+    <style name="Widget.MoveSketch.CardView.Hero" parent="Widget.MoveSketch.CardView">
+        <item name="cardBackgroundColor">@color/paper_elevated</item>
+        <item name="cardElevation">6dp</item>
+        <item name="strokeColor">@color/border</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.MoveSketch.Corner.Hero</item>
+    </style>
+
+    <style name="ShapeAppearance.MoveSketch.Corner.Hero" parent="ShapeAppearance.Material3.LargeComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/corner_lg</item>
+    </style>
+
+    <style name="Widget.MoveSketch.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="android:background">@color/paper_elevated</item>
+        <item name="android:elevation">2dp</item>
+        <item name="titleTextAppearance">@style/TextAppearance.MoveSketch.ScreenTitle</item>
+        <item name="subtitleTextAppearance">@style/TextAppearance.MoveSketch.BodyMedium</item>
+    </style>
+
+    <style name="Widget.MoveSketch.AppBarLayout" parent="Widget.Material3.AppBarLayout">
+        <item name="android:background">@color/paper_elevated</item>
+        <item name="android:elevation">2dp</item>
+        <item name="liftOnScroll">true</item>
+    </style>
+
+    <style name="Widget.MoveSketch.ContentSurface" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardBackgroundColor">@android:color/transparent</item>
+        <item name="cardElevation">4dp</item>
+        <item name="strokeColor">@color/border</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.MoveSketch.ContentSurface</item>
+    </style>
+
+    <style name="ShapeAppearance.MoveSketch.ContentSurface" parent="ShapeAppearance.Material3.LargeComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">@dimen/content_surface_corner_radius</item>
+        <item name="cornerSizeTopRight">@dimen/content_surface_corner_radius</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+    </style>
+
+    <style name="Widget.MoveSketch.BottomNavigation" parent="Widget.Material3.BottomNavigationView">
+        <item name="backgroundTint">@android:color/transparent</item>
+        <item name="elevation">0dp</item>
+        <item name="itemActiveIndicatorStyle">@style/Widget.MoveSketch.BottomNavigation.ActiveIndicator</item>
+        <item name="itemRippleColor">@color/nav_ripple</item>
+        <item name="itemIconTint">@color/movesketch_nav_icon</item>
+        <item name="itemTextColor">@color/movesketch_nav_text</item>
+        <item name="itemTextAppearanceActive">@style/TextAppearance.MoveSketch.BottomNav.Label.Active</item>
+        <item name="itemTextAppearanceInactive">@style/TextAppearance.MoveSketch.BottomNav.Label</item>
+    </style>
+
+    <style name="Widget.MoveSketch.BottomNavigation.ActiveIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:width">52dp</item>
+        <item name="android:height">28dp</item>
+        <item name="android:color">@color/nav_indicator</item>
+        <item name="marginHorizontal">4dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.MoveSketch.Corner.Small</item>
+    </style>
+
+    <!-- §5 — faint anatomy doodles along the shell header (was 0.10 single squat) -->
+    <style name="Widget.MoveSketch.HeaderDoodle" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">@dimen/header_doodle_height</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_gravity">center_vertical</item>
+        <item name="android:adjustViewBounds">true</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="android:alpha">0.28</item>
+        <item name="android:contentDescription">@null</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
+    <style name="Widget.MoveSketch.HeaderDoodle.Bridge" parent="Widget.MoveSketch.HeaderDoodle">
+        <item name="android:layout_height">@dimen/header_doodle_bridge_height</item>
+    </style>
+
+    <style name="Widget.MoveSketch.Button.Builder.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="strokeColor">@color/border</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="cornerRadius">@dimen/corner_sm</item>
+        <item name="android:minHeight">@dimen/min_touch_target</item>
+        <item name="android:textAppearance">@style/TextAppearance.MoveSketch.LabelMedium</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="rippleColor">@color/nav_ripple</item>
+    </style>
+
+    <style name="Widget.MoveSketch.Button.Builder.Tonal" parent="Widget.Material3.Button.TonalButton">
+        <item name="backgroundTint">@color/accent_container</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="cornerRadius">@dimen/corner_sm</item>
+        <item name="android:minHeight">@dimen/min_touch_target</item>
+        <item name="android:textAppearance">@style/TextAppearance.MoveSketch.LabelMedium</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="rippleColor">@color/nav_ripple</item>
+    </style>
+
+    <style name="Widget.MoveSketch.Button.Builder.Primary" parent="Widget.MoveSketch.HeroCta">
+        <item name="android:textAppearance">@style/TextAppearance.MoveSketch.LabelLarge</item>
+    </style>
+
+    <style name="Widget.MoveSketch.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxStrokeColor">@color/movesketch_box_stroke</item>
+        <item name="hintTextColor">@color/movesketch_hint</item>
+        <item name="android:textColorHint">@color/ink_muted</item>
+    </style>
+
+    <style name="Widget.MoveSketch.FloatingActionButton" parent="Widget.Material3.FloatingActionButton.Primary">
+        <item name="backgroundTint">@color/accent</item>
+        <item name="tint">@color/on_primary</item>
+    </style>
+
+    <style name="Widget.MoveSketch.FloatingActionButton.Create" parent="Widget.Material3.FloatingActionButton.Primary">
+        <item name="backgroundTint">@color/fab_create_bg</item>
+        <item name="tint">@color/on_primary</item>
+        <item name="fabCustomSize">@dimen/fab_size</item>
+        <item name="maxImageSize">24dp</item>
+        <item name="ensureMinTouchTargetSize">false</item>
+        <item name="elevation">@dimen/fab_shell_elevation</item>
+        <item name="hoveredFocusedTranslationZ">14dp</item>
+        <item name="pressedTranslationZ">16dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.MoveSketch.Corner.Circle</item>
+    </style>
+
+    <style name="Widget.MoveSketch.SearchBar" parent="Widget.Material3.TextInputLayout.FilledBox">
+        <item name="boxBackgroundMode">filled</item>
+        <item name="boxBackgroundColor">@color/search_field_fill</item>
+        <item name="boxStrokeWidth">0dp</item>
+        <item name="boxStrokeWidthFocused">1dp</item>
+        <item name="boxStrokeColor">@color/border</item>
+        <item name="boxCornerRadiusTopStart">@dimen/search_corner_radius</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/search_corner_radius</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/search_corner_radius</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/search_corner_radius</item>
+        <item name="hintTextColor">@color/ink_muted</item>
+        <item name="android:textColorHint">@color/ink_muted</item>
+        <item name="startIconDrawable">@drawable/ic_search_24</item>
+        <item name="startIconTint">@color/ink</item>
+    </style>
+
+    <style name="Widget.MoveSketch.SearchBar.Primary" parent="Widget.MoveSketch.SearchBar">
+        <item name="boxBackgroundColor">@color/search_field_fill</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeColor">@color/border</item>
+        <item name="hintTextColor">@color/ink_search_hint</item>
+        <item name="android:textColorHint">@color/ink_search_hint</item>
+        <item name="startIconTint">@color/ink_search_hint</item>
+    </style>
+
+    <style name="Widget.MoveSketch.HeroCta" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/accent</item>
+        <item name="android:textColor">@color/on_primary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="cornerRadius">@dimen/corner_sm</item>
+        <item name="android:minHeight">@dimen/min_touch_target</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+
+    <style name="Widget.MoveSketch.StatusChip" parent="">
+        <item name="android:textSize">11sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:paddingHorizontal">8dp</item>
+        <item name="android:paddingVertical">2dp</item>
+        <item name="android:textColor">@color/on_accent_container</item>
+        <item name="android:background">@drawable/bg_status_chip</item>
+    </style>
+
+    <style name="Widget.MoveSketch.LoginCard" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardBackgroundColor">@android:color/transparent</item>
+        <item name="cardElevation">8dp</item>
+        <item name="strokeColor">@color/border</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.MoveSketch.Corner.Small</item>
+    </style>
+
+    <style name="Widget.MoveSketch.LoginTextInput" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxBackgroundMode">outline</item>
+        <item name="boxBackgroundColor">#FFFFFF</item>
+        <item name="boxStrokeColor">@color/movesketch_box_stroke</item>
+        <item name="boxCornerRadiusTopStart">@dimen/corner_sm</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/corner_sm</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/corner_sm</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/corner_sm</item>
+        <item name="hintTextColor">@color/ink_muted</item>
+        <item name="android:textColorHint">@color/ink_muted</item>
+    </style>
+
+    <style name="Widget.MoveSketch.AuthSegment" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:gravity">center</item>
+        <item name="android:minHeight">@dimen/min_touch_target</item>
+        <item name="android:paddingVertical">6dp</item>
+        <item name="android:textAppearance">@style/TextAppearance.MoveSketch.BodyMedium</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="Widget.MoveSketch.SettingsCard" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardBackgroundColor">@android:color/transparent</item>
+        <item name="android:background">@drawable/bg_settings_paper_card</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeWidth">0dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.MoveSketch.Corner.Medium</item>
+    </style>
+
+    <style name="Widget.MoveSketch.SettingsPill" parent="Widget.MoveSketch.AuthSegment">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_weight">0</item>
+        <item name="android:paddingHorizontal">12dp</item>
+        <item name="android:textAppearance">@style/TextAppearance.MoveSketch.LabelMedium</item>
+        <item name="android:layout_marginEnd">6dp</item>
+    </style>
+
+    <style name="Widget.MoveSketch.NotebookSwitch" parent="Widget.Material3.CompoundButton.MaterialSwitch">
+        <item name="thumbTint">@color/accent</item>
+        <item name="trackTint">@null</item>
+        <item name="trackDecorationTint">@null</item>
+        <item name="android:thumb">@drawable/bg_notebook_switch_thumb</item>
+        <item name="track">@drawable/bg_notebook_switch_track</item>
+    </style>
+
+    <style name="Widget.MoveSketch.SettingsTextInput" parent="Widget.MoveSketch.TextInputLayout">
+        <item name="android:layout_marginTop">0dp</item>
+        <item name="boxBackgroundMode">outline</item>
+        <item name="boxCornerRadiusTopStart">@dimen/corner_sm</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/corner_sm</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/corner_sm</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/corner_sm</item>
+    </style>
+
+    <style name="Widget.MoveSketch.OAuthButton" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:background">@drawable/bg_oauth_button</item>
+        <item name="backgroundTint">@null</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="iconTint">@null</item>
+        <item name="strokeWidth">0dp</item>
+        <item name="cornerRadius">@dimen/corner_sm</item>
+        <item name="android:minHeight">@dimen/min_touch_target</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="rippleColor">@color/nav_ripple</item>
+    </style>
+</resources>

@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Typography parity with Next.js layout.tsx stack:
+  — Nunito: UI/body (Material Body*, Label*)
+  — Newsreader: headings/editorial titles (Display*, Headline*, Title*)
+  — Caveat: sparing handwritten accents → TextAppearance.MoveSketch.Handwritten
+
+  Serif scale is capped for workflow screens (~18% below Material defaults).
+-->
+<resources>
+    <style name="TextAppearance.MoveSketch.DisplayLarge" parent="TextAppearance.Material3.DisplayLarge">
+        <item name="fontFamily">@font/newsreader_family</item>
+        <item name="android:fontFamily">@font/newsreader_family</item>
+        <item name="android:textSize">47sp</item>
+        <item name="android:lineSpacingMultiplier">1.12</item>
+    </style>
+    <style name="TextAppearance.MoveSketch.DisplayMedium" parent="TextAppearance.Material3.DisplayMedium">
+        <item name="fontFamily">@font/newsreader_family</item>
+        <item name="android:fontFamily">@font/newsreader_family</item>
+        <item name="android:textSize">37sp</item>
+        <item name="android:lineSpacingMultiplier">1.12</item>
+    </style>
+    <style name="TextAppearance.MoveSketch.DisplaySmall" parent="TextAppearance.Material3.DisplaySmall">
+        <item name="fontFamily">@font/newsreader_family</item>
+        <item name="android:fontFamily">@font/newsreader_family</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:lineSpacingMultiplier">1.12</item>
+        <item name="android:lineSpacingExtra">@dimen/screen_title_line_spacing_extra</item>
+    </style>
+
+    <style name="TextAppearance.MoveSketch.HeadlineLarge" parent="TextAppearance.Material3.HeadlineLarge">
+        <item name="fontFamily">@font/newsreader_family</item>
+        <item name="android:fontFamily">@font/newsreader_family</item>
+        <item name="android:textSize">26sp</item>
+        <item name="android:lineSpacingMultiplier">1.12</item>
+    </style>
+    <style name="TextAppearance.MoveSketch.HeadlineMedium" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="fontFamily">@font/newsreader_family</item>
+        <item name="android:fontFamily">@font/newsreader_family</item>
+        <item name="android:textSize">23sp</item>
+        <item name="android:lineSpacingMultiplier">1.12</item>
+    </style>
+    <style name="TextAppearance.MoveSketch.HeadlineSmall" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="fontFamily">@font/newsreader_family</item>
+        <item name="android:fontFamily">@font/newsreader_family</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:lineSpacingMultiplier">1.12</item>
+        <item name="android:lineSpacingExtra">@dimen/screen_title_line_spacing_extra</item>
+    </style>
+
+    <!-- §8 screen title 20–24sp → editorial cap 18sp -->
+    <style name="TextAppearance.MoveSketch.TitleLarge" parent="TextAppearance.Material3.TitleLarge">
+        <item name="fontFamily">@font/newsreader_family</item>
+        <item name="android:fontFamily">@font/newsreader_family</item>
+        <item name="android:textSize">@dimen/screen_title_text_size</item>
+        <item name="android:lineSpacingMultiplier">1.12</item>
+        <item name="android:lineSpacingExtra">@dimen/screen_title_line_spacing_extra</item>
+    </style>
+
+    <style name="TextAppearance.MoveSketch.ScreenTitle" parent="TextAppearance.MoveSketch.TitleLarge">
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/ink</item>
+    </style>
+
+    <!-- §8 card title 15–17sp -->
+    <style name="TextAppearance.MoveSketch.TitleMedium" parent="TextAppearance.Material3.TitleMedium">
+        <item name="fontFamily">@font/newsreader_family</item>
+        <item name="android:fontFamily">@font/newsreader_family</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:lineSpacingMultiplier">1.15</item>
+    </style>
+    <style name="TextAppearance.MoveSketch.TitleSmall" parent="TextAppearance.Material3.TitleSmall">
+        <item name="fontFamily">@font/newsreader_family</item>
+        <item name="android:fontFamily">@font/newsreader_family</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:lineSpacingMultiplier">1.15</item>
+    </style>
+
+    <style name="TextAppearance.MoveSketch.BodyLarge" parent="TextAppearance.Material3.BodyLarge">
+        <item name="fontFamily">@font/nunito_family</item>
+        <item name="android:fontFamily">@font/nunito_family</item>
+    </style>
+    <style name="TextAppearance.MoveSketch.BodyMedium" parent="TextAppearance.Material3.BodyMedium">
+        <item name="fontFamily">@font/nunito_family</item>
+        <item name="android:fontFamily">@font/nunito_family</item>
+    </style>
+    <!-- §8 metadata 12–14sp -->
+    <style name="TextAppearance.MoveSketch.BodySmall" parent="TextAppearance.Material3.BodySmall">
+        <item name="fontFamily">@font/nunito_family</item>
+        <item name="android:fontFamily">@font/nunito_family</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <!-- §8 buttons 14–16sp -->
+    <style name="TextAppearance.MoveSketch.LabelLarge" parent="TextAppearance.Material3.LabelLarge">
+        <item name="fontFamily">@font/nunito_family</item>
+        <item name="android:fontFamily">@font/nunito_family</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+    <style name="TextAppearance.MoveSketch.LabelMedium" parent="TextAppearance.Material3.LabelMedium">
+        <item name="fontFamily">@font/nunito_family</item>
+        <item name="android:fontFamily">@font/nunito_family</item>
+    </style>
+    <!-- §8 tiny labels 11–12sp -->
+    <style name="TextAppearance.MoveSketch.LabelSmall" parent="TextAppearance.Material3.LabelSmall">
+        <item name="fontFamily">@font/nunito_family</item>
+        <item name="android:fontFamily">@font/nunito_family</item>
+        <item name="android:textSize">11sp</item>
+    </style>
+
+    <style name="TextAppearance.MoveSketch.BottomNav.Label" parent="TextAppearance.MoveSketch.LabelSmall">
+        <item name="android:textColor">@color/ink_muted</item>
+    </style>
+
+    <style name="TextAppearance.MoveSketch.BottomNav.Label.Active" parent="TextAppearance.MoveSketch.BottomNav.Label">
+        <item name="android:textColor">@color/accent</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.MoveSketch.Handwritten" parent="TextAppearance.Material3.TitleMedium">
+        <item name="fontFamily">@font/caveat_family</item>
+        <item name="android:fontFamily">@font/caveat_family</item>
+        <item name="android:letterSpacing">0.02</item>
+    </style>
+
+    <!-- Dashboard — greeting: editorial, lightweight -->
+    <style name="TextAppearance.MoveSketch.Greeting" parent="TextAppearance.MoveSketch.BodyMedium">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textColor">@color/ink_muted</item>
+    </style>
+
+    <style name="TextAppearance.MoveSketch.GreetingName" parent="TextAppearance.MoveSketch.ScreenTitle">
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <!-- Dashboard — section labels: compact, functional, muted -->
+    <style name="TextAppearance.MoveSketch.SectionHeader" parent="TextAppearance.MoveSketch.LabelMedium">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textColor">@color/ink_muted</item>
+        <item name="android:letterSpacing">0.01</item>
+    </style>
+
+    <!-- Dashboard — hero workflow card -->
+    <style name="TextAppearance.MoveSketch.HeroEyebrow" parent="TextAppearance.MoveSketch.LabelMedium">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/accent</item>
+        <item name="android:letterSpacing">0.04</item>
+    </style>
+
+    <style name="TextAppearance.MoveSketch.HeroTitle" parent="TextAppearance.MoveSketch.TitleMedium">
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/ink</item>
+    </style>
+
+    <!-- Settings workspace -->
+    <style name="TextAppearance.MoveSketch.SettingsPageTitle" parent="TextAppearance.MoveSketch.ScreenTitle" />
+
+    <style name="TextAppearance.MoveSketch.SettingsPageSubtitle" parent="TextAppearance.MoveSketch.BodySmall">
+        <item name="android:textColor">@color/ink_muted</item>
+    </style>
+
+    <style name="TextAppearance.MoveSketch.SettingsSectionTitle" parent="TextAppearance.MoveSketch.TitleMedium">
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/ink</item>
+    </style>
+
+    <style name="TextAppearance.MoveSketch.SettingsFieldLabel" parent="TextAppearance.MoveSketch.LabelSmall">
+        <item name="android:textColor">@color/ink_muted</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <style name="TextAppearance.MoveSketch.SettingsFieldValue" parent="TextAppearance.MoveSketch.BodyMedium">
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <style name="TextAppearance.MoveSketch.SettingsUsageValue" parent="TextAppearance.MoveSketch.LabelLarge">
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/ink</item>
+    </style>
+</resources>

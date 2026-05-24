@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Decorative notebook page: ruled paper, coral margin, punched holes (non-interactive) -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_content_notebook_page"
+    android:clickable="false"
+    android:focusable="false"
+    android:importantForAccessibility="noHideDescendants">
+
+    <com.rehabsketch.app.ui.shell.NotebookRuleLinesView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <View
+        android:layout_width="1dp"
+        android:layout_height="match_parent"
+        android:layout_marginStart="@dimen/margin_rule_inset"
+        android:background="@color/margin_rule"
+        android:importantForAccessibility="no" />
+
+    <LinearLayout
+        android:layout_width="@dimen/notebook_hole_column_width"
+        android:layout_height="match_parent"
+        android:layout_marginStart="@dimen/notebook_hole_margin_start"
+        android:gravity="center_horizontal"
+        android:importantForAccessibility="no"
+        android:orientation="vertical"
+        android:paddingTop="@dimen/notebook_hole_column_padding_vertical"
+        android:paddingBottom="@dimen/notebook_hole_column_padding_vertical">
+
+        <View
+            android:layout_width="@dimen/notebook_hole_size"
+            android:layout_height="@dimen/notebook_hole_size"
+            android:background="@drawable/bg_spiral_hole"
+            android:importantForAccessibility="no" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <View
+            android:layout_width="@dimen/notebook_hole_size"
+            android:layout_height="@dimen/notebook_hole_size"
+            android:background="@drawable/bg_spiral_hole"
+            android:importantForAccessibility="no" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <View
+            android:layout_width="@dimen/notebook_hole_size"
+            android:layout_height="@dimen/notebook_hole_size"
+            android:background="@drawable/bg_spiral_hole"
+            android:importantForAccessibility="no" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <View
+            android:layout_width="@dimen/notebook_hole_size"
+            android:layout_height="@dimen/notebook_hole_size"
+            android:background="@drawable/bg_spiral_hole"
+            android:importantForAccessibility="no" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <View
+            android:layout_width="@dimen/notebook_hole_size"
+            android:layout_height="@dimen/notebook_hole_size"
+            android:background="@drawable/bg_spiral_hole"
+            android:importantForAccessibility="no" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <View
+            android:layout_width="@dimen/notebook_hole_size"
+            android:layout_height="@dimen/notebook_hole_size"
+            android:background="@drawable/bg_spiral_hole"
+            android:importantForAccessibility="no" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <View
+            android:layout_width="@dimen/notebook_hole_size"
+            android:layout_height="@dimen/notebook_hole_size"
+            android:background="@drawable/bg_spiral_hole"
+            android:importantForAccessibility="no" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <View
+            android:layout_width="@dimen/notebook_hole_size"
+            android:layout_height="@dimen/notebook_hole_size"
+            android:background="@drawable/bg_spiral_hole"
+            android:importantForAccessibility="no" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <View
+            android:layout_width="@dimen/notebook_hole_size"
+            android:layout_height="@dimen/notebook_hole_size"
+            android:background="@drawable/bg_spiral_hole"
+            android:importantForAccessibility="no" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <View
+            android:layout_width="@dimen/notebook_hole_size"
+            android:layout_height="@dimen/notebook_hole_size"
+            android:background="@drawable/bg_spiral_hole"
+            android:importantForAccessibility="no" />
+    </LinearLayout>
+</FrameLayout>

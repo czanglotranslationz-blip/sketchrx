@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="@dimen/home_padding_horizontal"
+    android:paddingTop="2dp"
+    android:paddingBottom="2dp">
+
+    <TextView
+        android:id="@+id/greetingSalutation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/greeting_afternoon"
+        android:textAppearance="@style/TextAppearance.MoveSketch.Greeting"
+        tools:text="Good afternoon," />
+
+    <TextView
+        android:id="@+id/greetingName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="-2dp"
+        android:paddingBottom="2dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:text="@string/greeting_name_placeholder"
+        android:textAppearance="@style/TextAppearance.MoveSketch.GreetingName"
+        tools:text="Graeme" />
+
+    <TextView
+        android:id="@+id/subtitleText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:text="@string/home_subtitle"
+        android:textAppearance="?attr/textAppearanceLabelSmall"
+        android:textColor="@color/ink_muted" />
+</LinearLayout>

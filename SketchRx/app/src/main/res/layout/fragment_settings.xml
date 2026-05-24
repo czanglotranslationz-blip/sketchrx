@@ -1,0 +1,577 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/transparent"
+    android:clipChildren="false"
+    android:clipToPadding="false">
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/settingsScroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:overScrollMode="never"
+        android:paddingHorizontal="@dimen/screen_padding_horizontal"
+        android:paddingTop="4dp"
+        android:paddingBottom="@dimen/bottom_content_inset"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/settingsContent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:orientation="vertical"
+            android:paddingBottom="8dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/settings_page_eyebrow"
+                android:textAppearance="@style/TextAppearance.MoveSketch.Handwritten"
+                android:textColor="@color/accent" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="0dp"
+                android:paddingBottom="@dimen/screen_title_spacing_bottom"
+                android:text="@string/nav_settings"
+                android:textAppearance="@style/TextAppearance.MoveSketch.SettingsPageTitle" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:layout_marginBottom="@dimen/settings_card_gap"
+                android:text="@string/settings_page_subtitle"
+                android:textAppearance="@style/TextAppearance.MoveSketch.SettingsPageSubtitle" />
+
+            <ProgressBar
+                android:id="@+id/progress"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginBottom="@dimen/settings_card_gap"
+                android:visibility="gone" />
+
+            <!-- Profile & branding -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardProfile"
+                style="@style/Widget.MoveSketch.SettingsCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/settings_card_gap">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <ImageView
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:layout_gravity="end|top"
+                        android:layout_marginTop="4dp"
+                        android:layout_marginEnd="4dp"
+                        android:alpha="0.07"
+                        android:contentDescription="@null"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/doodle_press" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="@dimen/settings_card_padding">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/settings_section_profile"
+                            android:textAppearance="@style/TextAppearance.MoveSketch.SettingsSectionTitle" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <FrameLayout
+                                android:layout_width="@dimen/settings_logo_preview_size"
+                                android:layout_height="@dimen/settings_logo_preview_size"
+                                android:background="@drawable/bg_sketch_frame">
+
+                                <ImageView
+                                    android:id="@+id/logoPreview"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:contentDescription="@string/settings_change_logo"
+                                    android:padding="6dp"
+                                    android:scaleType="centerInside"
+                                    android:visibility="gone" />
+
+                                <TextView
+                                    android:id="@+id/logoPreviewPlaceholder"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:gravity="center"
+                                    android:padding="4dp"
+                                    android:text="@string/settings_logo_placeholder"
+                                    android:textAlignment="center"
+                                    android:textAppearance="@style/TextAppearance.MoveSketch.LabelSmall"
+                                    android:textColor="@color/ink_muted" />
+                            </FrameLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/brandingClinicName"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:textAppearance="@style/TextAppearance.MoveSketch.SettingsFieldValue"
+                                    android:textStyle="bold"
+                                    tools:text="Fundamental Recovery" />
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="6dp"
+                                    android:gravity="center_vertical"
+                                    android:orientation="horizontal">
+
+                                    <View
+                                        android:id="@+id/brandingColorSwatch"
+                                        android:layout_width="18dp"
+                                        android:layout_height="18dp"
+                                        android:background="@drawable/bg_settings_color_swatch" />
+
+                                    <TextView
+                                        android:id="@+id/brandingColorHex"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="8dp"
+                                        android:fontFamily="monospace"
+                                        android:textAppearance="@style/TextAppearance.MoveSketch.BodySmall"
+                                        android:textColor="@color/ink"
+                                        tools:text="#9A3412" />
+                                </LinearLayout>
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/pickLogoButton"
+                                    style="@style/Widget.MoveSketch.Button.Builder.Outlined"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="8dp"
+                                    android:minHeight="36dp"
+                                    android:text="@string/settings_change_logo" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            style="@style/Widget.MoveSketch.SettingsTextInput"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/settings_field_gap"
+                            android:hint="@string/clinic_name">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/clinicNameInput"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:inputType="textCapWords" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            style="@style/Widget.MoveSketch.SettingsTextInput"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/settings_field_gap"
+                            android:hint="@string/clinician_name">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/clinicianNameInput"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:inputType="textCapWords" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:text="@string/settings_brand_color_label"
+                            android:textAppearance="@style/TextAppearance.MoveSketch.SettingsFieldLabel" />
+
+                        <LinearLayout
+                            android:id="@+id/brandColorPresetsRow"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal" />
+                    </LinearLayout>
+                </FrameLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Program defaults -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardDefaults"
+                style="@style/Widget.MoveSketch.SettingsCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/settings_card_gap">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/settings_card_padding">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/settings_section_defaults"
+                        android:textAppearance="@style/TextAppearance.MoveSketch.SettingsSectionTitle" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:baselineAligned="false"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            style="@style/Widget.MoveSketch.SettingsTextInput"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="4dp"
+                            android:layout_weight="1"
+                            android:hint="@string/settings_default_sets">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/defaultSetsInput"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:inputType="number" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            style="@style/Widget.MoveSketch.SettingsTextInput"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="4dp"
+                            android:layout_weight="1"
+                            android:hint="@string/settings_default_reps">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/defaultRepsInput"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:inputType="text" />
+                        </com.google.android.material.textfield.TextInputLayout>
+                    </LinearLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/Widget.MoveSketch.SettingsTextInput"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/settings_field_gap"
+                        android:hint="@string/settings_default_frequency">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/defaultFrequencyInput"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="text" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:text="@string/settings_pdf_style"
+                        android:textAppearance="@style/TextAppearance.MoveSketch.SettingsFieldLabel" />
+
+                    <HorizontalScrollView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:overScrollMode="never"
+                        android:scrollbars="none">
+
+                        <LinearLayout
+                            android:id="@+id/pdfStylePills"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_auth_segment_container"
+                            android:orientation="horizontal"
+                            android:padding="3dp" />
+                    </HorizontalScrollView>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Legal footer (read-only for clinicians; editable for admin) -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardLegal"
+                style="@style/Widget.MoveSketch.SettingsCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/settings_card_gap">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/settings_card_padding">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/settings_section_legal"
+                        android:textAppearance="@style/TextAppearance.MoveSketch.SettingsSectionTitle" />
+
+                    <TextView
+                        android:id="@+id/legalReadonlyHint"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="@string/settings_legal_readonly_hint"
+                        android:textAppearance="@style/TextAppearance.MoveSketch.SettingsFieldLabel" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:text="@string/settings_pdf_footer_label"
+                        android:textAppearance="@style/TextAppearance.MoveSketch.SettingsFieldLabel" />
+
+                    <TextView
+                        android:id="@+id/legalFooterDisplay"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:textAppearance="@style/TextAppearance.MoveSketch.SettingsFieldValue"
+                        tools:text="Created with MoveSketch." />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:text="@string/disclaimer_heading"
+                        android:textAppearance="@style/TextAppearance.MoveSketch.SettingsFieldLabel" />
+
+                    <TextView
+                        android:id="@+id/legalDisclaimerDisplay"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:textAppearance="@style/TextAppearance.MoveSketch.BodySmall"
+                        android:textColor="@color/ink"
+                        tools:text="Move Sketch is an exercise illustration…" />
+
+                    <LinearLayout
+                        android:id="@+id/legalAdminFields"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            style="@style/Widget.MoveSketch.SettingsTextInput"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:hint="@string/pdf_footer_optional">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/footerInput"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:inputType="text" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            style="@style/Widget.MoveSketch.SettingsTextInput"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/settings_field_gap"
+                            android:hint="@string/disclaimer_heading">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/disclaimerInput"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:inputType="textMultiLine"
+                                android:minLines="3" />
+                        </com.google.android.material.textfield.TextInputLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Usage & plan -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardUsage"
+                style="@style/Widget.MoveSketch.SettingsCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/settings_card_gap">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/settings_card_padding">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/settings_section_usage"
+                        android:textAppearance="@style/TextAppearance.MoveSketch.SettingsSectionTitle" />
+
+                    <TextView
+                        android:id="@+id/usageMonthText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:textAppearance="@style/TextAppearance.MoveSketch.SettingsFieldLabel"
+                        tools:text="Monthly usage · March 2026" />
+
+                    <include
+                        android:id="@+id/usageGenerationsMeter"
+                        layout="@layout/item_settings_usage_meter"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp" />
+
+                    <include
+                        android:id="@+id/usagePdfsMeter"
+                        layout="@layout/item_settings_usage_meter"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
+
+                    <include
+                        android:id="@+id/usageProgramsMeter"
+                        layout="@layout/item_settings_usage_meter"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/tierBadgeText"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:textAppearance="@style/TextAppearance.MoveSketch.SettingsFieldValue"
+                            tools:text="Free plan" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/tierUpgradeButton"
+                            style="@style/Widget.MoveSketch.Button.Builder.Tonal"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:minHeight="36dp"
+                            android:text="@string/settings_upgrade_cta" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="@string/settings_limits_hint"
+                        android:textAppearance="@style/TextAppearance.MoveSketch.LabelSmall"
+                        android:textColor="@color/ink_muted" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Account -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardAccount"
+                style="@style/Widget.MoveSketch.SettingsCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/settings_card_padding">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/settings_section_account"
+                        android:textAppearance="@style/TextAppearance.MoveSketch.SettingsSectionTitle" />
+
+                    <TextView
+                        android:id="@+id/accountEmailText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:textAppearance="@style/TextAppearance.MoveSketch.SettingsFieldLabel"
+                        tools:text="Signed in as you@clinic.com" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/signOutButton"
+                        style="@style/Widget.MoveSketch.Button.Builder.Outlined"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:text="@string/sign_out" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/deleteAccountButton"
+                        style="@style/Widget.Material3.Button.TextButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/settings_delete_account"
+                        android:textColor="?attr/colorError" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                android:id="@+id/settingsError"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.MoveSketch.BodySmall"
+                android:textColor="?attr/colorError"
+                android:visibility="gone" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <View
+        android:id="@+id/navBottomFade"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/settings_scroll_fade_height"
+        android:layout_gravity="bottom"
+        android:background="@drawable/bg_settings_scroll_fade"
+        android:clickable="false"
+        android:elevation="2dp"
+        android:focusable="false"
+        android:importantForAccessibility="no"
+        android:visibility="gone" />
+
+    <include
+        android:id="@+id/settingsSaveBarInclude"
+        layout="@layout/include_settings_save_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:elevation="8dp" />
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

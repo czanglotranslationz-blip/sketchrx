@@ -1,0 +1,9 @@
+# Copy to SketchRx/local.properties (gitignored) and set your values.
+sdk.dir=/path/to/Android/sdk
+
+# Required for AI exercise generation and PDF usage tally (not for local PDF preview/export).
+# Use your deployed MoveSketch web app origin, no trailing slash.
+physio.sketch.apiUrl=https://your-movesketch-host.example
+
+# Hostname only — used for share links and QR codes on PDFs.
+physio.sketch.shareHost=your-movesketch-host.example

@@ -1,0 +1,12 @@
+# Firebase App Hosting emulator — permissive local overrides.
+# See https://firebase.google.com/docs/emulator-suite/use_app_hosting
+
+env:
+  - variable: ENFORCE_APP_CHECK
+    value: "false"
+  - variable: APP_CHECK_MONITOR_ONLY
+    value: "false"
+  - variable: REQUIRE_EMAIL_VERIFIED
+    value: "false"
+  - variable: GENERATE_IP_RATE_LIMIT_ENABLED
+    value: "false"

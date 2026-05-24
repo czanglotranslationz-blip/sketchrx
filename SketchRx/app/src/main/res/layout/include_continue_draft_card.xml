@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/continueDraftCard"
+    style="@style/Widget.MoveSketch.CardView.Hero"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="@dimen/home_padding_horizontal"
+    android:layout_marginTop="6dp"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground"
+    android:visibility="gone"
+    app:cardElevation="6dp"
+    app:cardUseCompatPadding="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/hero_card_padding">
+
+        <TextView
+            android:id="@+id/continueDraftEyebrow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="@string/continue_draft_program"
+            android:textAppearance="@style/TextAppearance.MoveSketch.HeroEyebrow"
+            tools:text="Continue program" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:baselineAligned="false"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="10dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/continueDraftTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textAppearance="@style/TextAppearance.MoveSketch.HeroTitle"
+                    tools:text="Shoulder rehab" />
+
+                <TextView
+                    android:id="@+id/continueDraftMeta"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textAppearance="?attr/textAppearanceBodySmall"
+                    android:textColor="@color/ink_muted"
+                    tools:text="3 exercises · Updated yesterday" />
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/continueDraftThumb"
+                android:layout_width="@dimen/hero_thumb_compact"
+                android:layout_height="@dimen/hero_thumb_compact"
+                android:background="@drawable/bg_sketch_frame"
+                android:contentDescription="@string/exercise_image"
+                android:padding="3dp"
+                android:scaleType="centerInside"
+                tools:src="@drawable/ic_exercise_placeholder" />
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/continueDraftResume"
+            style="@style/Widget.MoveSketch.HeroCta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/continue_draft_action" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

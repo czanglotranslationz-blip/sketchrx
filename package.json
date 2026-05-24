@@ -1,26 +1,45 @@
 {
-  "name": "physio-sketch",
+  "name": "rehabsketch",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "deploy:firebase-rules": "firebase deploy --only firestore:rules,storage",
+    "deploy:storage-cors": "node scripts/apply-storage-cors.mjs",
+    "import:exercises": "tsx scripts/importExercises.ts",
+    "generate:brand-assets": "node scripts/generate-sketchrx-brand-assets.mjs"
   },
   "dependencies": {
+    "dotenv": "^17.4.2",
+    "firebase": "^12.13.0",
+    "firebase-admin": "^13.10.0",
+    "framer-motion": "^12.38.0",
+    "jspdf": "^4.2.1",
+    "jszip": "^3.10.1",
     "next": "16.2.6",
+    "papaparse": "^5.5.3",
+    "qrcode": "^1.5.4",
     "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "stripe": "^17.7.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
+    "@types/papaparse": "^5.5.2",
+    "@types/qrcode": "^1.5.6",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.2.6",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "tsx": "^4.22.1",
+    "typescript": "^5",
+    "vitest": "^3.2.4"
   }
 }

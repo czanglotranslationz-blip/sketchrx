@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Split Base vs shell bars so night mode can flip status/nav icon contrast -->
+    <style name="Theme.SketchRx.Base" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowBackground">@drawable/bg_notebook_sketch</item>
+        <item name="android:navigationBarColor">@color/paper_elevated</item>
+        <item name="android:statusBarColor">@color/paper_elevated</item>
+
+        <!-- Brand colors → Material 3 slots -->
+        <item name="colorPrimary">@color/accent</item>
+        <item name="colorOnPrimary">@color/on_primary</item>
+        <item name="colorPrimaryContainer">@color/accent_container</item>
+        <item name="colorOnPrimaryContainer">@color/on_accent_container</item>
+
+        <item name="colorSecondary">@color/accent</item>
+        <item name="colorOnSecondary">@color/on_primary</item>
+        <item name="colorSecondaryContainer">@color/accent_container</item>
+        <item name="colorOnSecondaryContainer">@color/accent_hover</item>
+
+        <item name="android:colorBackground">@color/paper</item>
+        <item name="colorSurface">@color/paper</item>
+        <item name="colorOnSurface">@color/ink</item>
+        <item name="colorSurfaceVariant">@color/paper_elevated</item>
+        <item name="colorOnSurfaceVariant">@color/ink_muted</item>
+
+        <item name="colorOutline">@color/border</item>
+        <item name="colorOutlineVariant">@color/border</item>
+
+        <!-- Corner radii parity -->
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.MoveSketch.Corner.Small</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.MoveSketch.Corner.Medium</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.MoveSketch.Corner.Large</item>
+
+        <!-- Typography -->
+        <item name="textAppearanceDisplayLarge">@style/TextAppearance.MoveSketch.DisplayLarge</item>
+        <item name="textAppearanceDisplayMedium">@style/TextAppearance.MoveSketch.DisplayMedium</item>
+        <item name="textAppearanceDisplaySmall">@style/TextAppearance.MoveSketch.DisplaySmall</item>
+        <item name="textAppearanceHeadlineLarge">@style/TextAppearance.MoveSketch.HeadlineLarge</item>
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.MoveSketch.HeadlineMedium</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.MoveSketch.HeadlineSmall</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.MoveSketch.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.MoveSketch.TitleMedium</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.MoveSketch.TitleSmall</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.MoveSketch.BodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.MoveSketch.BodyMedium</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.MoveSketch.BodySmall</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.MoveSketch.LabelLarge</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.MoveSketch.LabelMedium</item>
+        <item name="textAppearanceLabelSmall">@style/TextAppearance.MoveSketch.LabelSmall</item>
+
+        <!-- Components -->
+        <item name="materialCardViewElevatedStyle">@style/Widget.MoveSketch.CardView</item>
+        <item name="toolbarStyle">@style/Widget.MoveSketch.Toolbar</item>
+        <item name="appBarLayoutStyle">@style/Widget.MoveSketch.AppBarLayout</item>
+        <item name="bottomNavigationStyle">@style/Widget.MoveSketch.BottomNavigation</item>
+        <item name="textInputStyle">@style/Widget.MoveSketch.TextInputLayout</item>
+        <item name="floatingActionButtonPrimaryStyle">@style/Widget.MoveSketch.FloatingActionButton</item>
+    </style>
+
+    <style name="Theme.SketchRx" parent="Theme.SketchRx.Base">
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+
+    <!-- Cold start: white field, centred logo (branding via animated icon only; see core-splashscreen attrs) -->
+    <style name="Theme.SketchRx.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/splash_white</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_logo</item>
+        <item name="postSplashScreenTheme">@style/Theme.SketchRx</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+
+    <!-- Main shell — always warm paper (clinical notebook), never dark glass stacks -->
+    <style name="Theme.SketchRx.Shell" parent="Theme.Material3.Light.NoActionBar">
+        <item name="android:windowBackground">@drawable/bg_notebook_sketch</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+
+        <item name="colorPrimary">@color/accent</item>
+        <item name="colorOnPrimary">@color/on_primary</item>
+        <item name="colorPrimaryContainer">@color/accent_container</item>
+        <item name="colorOnPrimaryContainer">@color/on_accent_container</item>
+
+        <item name="colorSecondary">@color/accent</item>
+        <item name="colorOnSecondary">@color/on_primary</item>
+        <item name="colorSecondaryContainer">@color/accent_container</item>
+        <item name="colorOnSecondaryContainer">@color/accent_hover</item>
+
+        <item name="android:colorBackground">@color/paper</item>
+        <item name="colorSurface">@color/paper</item>
+        <item name="colorOnSurface">@color/ink</item>
+        <item name="colorSurfaceVariant">@color/paper_elevated</item>
+        <item name="colorOnSurfaceVariant">@color/ink_muted</item>
+
+        <item name="colorOutline">@color/border</item>
+        <item name="colorOutlineVariant">@color/border</item>
+
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.MoveSketch.Corner.Small</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.MoveSketch.Corner.Medium</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.MoveSketch.Corner.Large</item>
+
+        <item name="textAppearanceDisplayLarge">@style/TextAppearance.MoveSketch.DisplayLarge</item>
+        <item name="textAppearanceDisplayMedium">@style/TextAppearance.MoveSketch.DisplayMedium</item>
+        <item name="textAppearanceDisplaySmall">@style/TextAppearance.MoveSketch.DisplaySmall</item>
+        <item name="textAppearanceHeadlineLarge">@style/TextAppearance.MoveSketch.HeadlineLarge</item>
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.MoveSketch.HeadlineMedium</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.MoveSketch.HeadlineSmall</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.MoveSketch.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.MoveSketch.TitleMedium</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.MoveSketch.TitleSmall</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.MoveSketch.BodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.MoveSketch.BodyMedium</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.MoveSketch.BodySmall</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.MoveSketch.LabelLarge</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.MoveSketch.LabelMedium</item>
+        <item name="textAppearanceLabelSmall">@style/TextAppearance.MoveSketch.LabelSmall</item>
+
+        <item name="materialCardViewElevatedStyle">@style/Widget.MoveSketch.CardView</item>
+        <item name="toolbarStyle">@style/Widget.MoveSketch.Toolbar</item>
+        <item name="appBarLayoutStyle">@style/Widget.MoveSketch.AppBarLayout</item>
+        <item name="bottomNavigationStyle">@style/Widget.MoveSketch.BottomNavigation</item>
+        <item name="textInputStyle">@style/Widget.MoveSketch.TextInputLayout</item>
+        <item name="floatingActionButtonPrimaryStyle">@style/Widget.MoveSketch.FloatingActionButton</item>
+    </style>
+</resources>

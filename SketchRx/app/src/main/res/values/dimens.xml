@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  MoveSketch Mobile Design System v1.0 — spacing & density (§9–10).
+  screen_padding 16dp, card_gap 8–10dp, section_gap 18–24dp,
+  exercise_card 72–96dp, touch target 48dp, torn nav ≤15% screen (~96dp).
+-->
+<resources>
+    <!-- Corners -->
+    <dimen name="corner_sm">12dp</dimen>
+    <dimen name="corner_md">16dp</dimen>
+    <dimen name="corner_lg">24dp</dimen>
+    <dimen name="corner_xl">24dp</dimen>
+
+    <dimen name="margin_rule_inset">20dp</dimen>
+    <dimen name="rule_spacing">32dp</dimen>
+
+    <!-- §8 — editorial screen titles (not display/hero scale) -->
+    <dimen name="screen_title_text_size">18sp</dimen>
+    <dimen name="screen_title_spacing_bottom">6dp</dimen>
+    <dimen name="screen_title_line_spacing_extra">-2dp</dimen>
+    <!-- Punched-hole column on main content surface (§5 — decorative framing) -->
+    <dimen name="notebook_hole_size">8dp</dimen>
+    <dimen name="notebook_hole_column_width">14dp</dimen>
+    <dimen name="notebook_hole_margin_start">6dp</dimen>
+    <dimen name="notebook_hole_column_padding_vertical">24dp</dimen>
+
+    <dimen name="content_max_width">896dp</dimen>
+
+    <!-- §9 — Screen spacing -->
+    <dimen name="screen_padding_horizontal">16dp</dimen>
+    <dimen name="list_card_margin_bottom">8dp</dimen>
+    <dimen name="section_gap">17dp</dimen>
+    <dimen name="section_margin_top">14dp</dimen>
+    <dimen name="section_margin_bottom">6dp</dimen>
+
+    <dimen name="home_padding_horizontal">16dp</dimen>
+    <dimen name="home_section_spacing">17dp</dimen>
+    <dimen name="home_fab_margin">16dp</dimen>
+    <!-- Aligns white dock + blue FAB with the circle in torn_paper_bottom -->
+    <dimen name="torn_nav_fab_margin_end">9dp</dimen>
+    <dimen name="fab_size">44dp</dimen>
+    <dimen name="fab_icon_size">20dp</dimen>
+    <dimen name="fab_margin_above_nav">12dp</dimen>
+    <dimen name="fab_vertical_lift">0dp</dimen>
+    <dimen name="fab_dock_overlap">24dp</dimen>
+    <dimen name="safe_area_extra">12dp</dimen>
+    <dimen name="header_gap_below_safe_area">4dp</dimen>
+
+    <!-- §12 — Bottom navigation (torn strip ≤15% of typical phone height) -->
+    <dimen name="bottom_nav_height">56dp</dimen>
+    <dimen name="shell_nav_content_height">56dp</dimen>
+    <!-- Display slot for torn_paper_bottom (scaled to width; lavender fits nav icons) -->
+    <dimen name="torn_nav_paper_display_height">120dp</dimen>
+    <!-- Shifts torn art up so tear clears nav icons and FAB meets the asset circle -->
+    <dimen name="torn_nav_paper_lift">20dp</dimen>
+    <!-- Fallback until torn nav is measured -->
+    <dimen name="torn_nav_strip_height">120dp</dimen>
+    <!-- Fallback tear padding; [TornPaperBackground] sets from display height at runtime -->
+    <dimen name="torn_nav_tear_height">34dp</dimen>
+    <dimen name="torn_nav_edge_height">@dimen/torn_nav_tear_height</dimen>
+    <dimen name="nav_label_bottom_padding">2dp</dimen>
+    <!-- Padding-based shifts (capped by safe area / tear zone — see nav_icons_translation_y). -->
+    <dimen name="nav_icons_shift_down">14dp</dimen>
+    <dimen name="nav_icons_shift_from_top">16dp</dimen>
+    <!-- Direct downward nudge for tab icons + FAB (not limited by inset floors). -->
+    <dimen name="nav_icons_translation_y">10dp</dimen>
+    <dimen name="nav_fab_clearance_end">60dp</dimen>
+    <dimen name="fab_nav_dock_size">51dp</dimen>
+    <dimen name="bottom_nav_elevation">2dp</dimen>
+    <dimen name="fab_shell_elevation">12dp</dimen>
+    <dimen name="fab_nav_dock_elevation">4dp</dimen>
+    <dimen name="home_bottom_content_padding">72dp</dimen>
+    <dimen name="fab_clearance">80dp</dimen>
+    <!-- Fallback scroll padding when nav height not yet measured (nav strip + FAB gap) -->
+    <dimen name="bottom_content_inset">78dp</dimen>
+
+    <dimen name="content_surface_margin_horizontal">12dp</dimen>
+    <dimen name="content_surface_margin_top">8dp</dimen>
+    <dimen name="content_surface_corner_radius">28dp</dimen>
+    <dimen name="search_corner_radius">18dp</dimen>
+    <dimen name="hero_card_min_height">0dp</dimen>
+    <dimen name="hero_thumb_size">80dp</dimen>
+    <dimen name="hero_thumb_compact">56dp</dimen>
+
+    <dimen name="program_carousel_card_width">272dp</dimen>
+    <dimen name="exercise_carousel_card_width">152dp</dimen>
+    <dimen name="exercise_carousel_thumb_size">42dp</dimen>
+    <dimen name="carousel_item_spacing">10dp</dimen>
+
+    <!-- §16 — Touch -->
+    <dimen name="min_touch_target">48dp</dimen>
+
+    <!-- §10 — Compact exercise cards -->
+    <dimen name="exercise_card_min_height">76dp</dimen>
+    <dimen name="exercise_card_max_height">96dp</dimen>
+    <dimen name="exercise_thumb_size">56dp</dimen>
+    <dimen name="card_padding_h">10dp</dimen>
+    <dimen name="card_padding_v">7dp</dimen>
+    <dimen name="hero_card_padding">12dp</dimen>
+
+    <dimen name="builder_bottom_bar_height">64dp</dimen>
+    <!-- Bottom bar + gap above system navigation (nav inset added in code). -->
+    <dimen name="builder_list_bottom_padding">80dp</dimen>
+
+    <!-- Login (web /login parity) -->
+    <dimen name="login_card_padding_horizontal">32dp</dimen>
+    <dimen name="login_card_padding_top">40dp</dimen>
+    <dimen name="login_card_padding_bottom">32dp</dimen>
+    <dimen name="login_logo_height">96dp</dimen>
+    <dimen name="login_illustration_height">100dp</dimen>
+    <dimen name="header_logo_height">36dp</dimen>
+    <dimen name="header_doodle_height">28dp</dimen>
+    <!-- Bridge pose asset reads larger; scaled below standard header doodles -->
+    <dimen name="header_doodle_bridge_height">12dp</dimen>
+    <dimen name="header_doodles_margin_start">10dp</dimen>
+    <dimen name="login_margin_line_inset">52dp</dimen>
+
+    <!-- Settings workspace -->
+    <dimen name="settings_card_padding">12dp</dimen>
+    <dimen name="settings_card_gap">10dp</dimen>
+    <dimen name="settings_field_gap">8dp</dimen>
+    <dimen name="settings_save_bar_height">56dp</dimen>
+    <dimen name="settings_scroll_fade_height">40dp</dimen>
+    <dimen name="settings_logo_preview_size">72dp</dimen>
+</resources>
